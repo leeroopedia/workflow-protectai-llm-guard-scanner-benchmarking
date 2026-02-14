@@ -1,0 +1,33 @@
+# Default benchmark configuration
+#
+# Adjust these settings to control benchmark behavior.
+# Override via CLI flags: --repeat, --use-onnx
+
+benchmark:
+  # Number of timing iterations per scanner
+  repeat: 5
+
+  # Use ONNX Runtime for inference (faster, but not all scanners support it)
+  use_onnx: false
+
+  # Path to test data directory (relative to project root)
+  data_dir: "data"
+
+# PyTorch performance tuning
+torch:
+  # Float32 matrix multiplication precision: "highest", "high", or "medium"
+  float32_matmul_precision: "high"
+
+  # Enable inductor graph caching for repeated runs
+  inductor_fx_graph_cache: true
+
+# Optimization guidance thresholds (for interpreting results)
+thresholds:
+  # Maximum acceptable average latency (ms) for production use
+  max_avg_latency_ms: 500
+
+  # Maximum acceptable p99 latency (ms) for SLA compliance
+  max_p99_latency_ms: 1000
+
+  # Minimum throughput in characters per second
+  min_throughput_cps: 1000
